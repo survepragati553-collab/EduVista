@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVista | Learn Explore Grow</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --primary: #7041b8;
+            --dark: #211638;
+            --light: #f8f5ff;
+            --orange: #ffb84d;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #29243a;
+        }
+        
+        section {
+            padding: 75px 0;
+        }
+        
+        .section-title {
+            font-weight: 800;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            color: #777;
+        }
+        /* Navbar */
+        
+        .navbar {
+            background: var(--dark);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: 800;
+            font-size: 25px;
+        }
+        
+        .navbar-brand span {
+            color: var(--orange);
+        }
+        
+        .nav-link {
+            color: #eee !important;
+            margin: 0 5px;
+        }
+        
+        .nav-link:hover {
+            color: var(--orange) !important;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 8px 25px #0002;
+        }
+        
+        .dropdown-item {
+            border-radius: 7px;
+            padding: 10px;
+        }
+        
+        .dropdown-item:hover {
+            background: #eee7ff;
+            color: var(--primary);
+        }
+        /* Hero */
+        
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background: linear-gradient(90deg, rgba(28, 18, 48, .95), rgba(49, 28, 78, .78)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600') center/cover;
+        }
+        
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 800;
+        }
+        
+        .hero h1 span {
+            color: var(--orange);
+        }
+        
+        .hero p {
+            color: #e4ddec;
+            font-size: 17px;
+        }
+        
+        .btn-main {
+            background: var(--orange);
+            color: var(--dark);
+            border: none;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+        
+        .btn-main:hover {
+            background: white;
+            color: var(--primary);
+        }
+        /* General cards */
+        
+        .feature-card,
+        .price-card,
+        .book-card,
+        .review-card {
+            border: none;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(35, 25, 70, .08);
+            transition: .3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover,
+        .price-card:hover,
+        .book-card:hover,
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(75, 45, 130, .16);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: #eee7ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+        /* Pricing */
+        
+        .pricing-section {
+            background: var(--light);
+        }
+        
+        .price-card {
+            padding: 30px 22px;
+        }
+        
+        .price {
+            font-size: 35px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .price-card ul {
+            list-style: none;
+            padding: 0;
+            line-height: 2.5;
+            color: #666;
+        }
+        /* Books */
+        
+        .books-section {
+            background: linear-gradient(135deg, #f8f5ff, #fff7f0);
+        }
+        
+        .book-card {
+            overflow: hidden;
+        }
+        
+        .book-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            padding: 14px;
+            background: #f1edff;
+        }
+        
+        .book-card .card-body {
+            padding: 20px;
+        }
+        
+        .book-category {
+            display: inline-block;
+            background: #eee7ff;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .book-rating {
+            color: #f5a623;
+        }
+        
+        .book-price {
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 700;
+        }
+        
+        .book-card .btn {
+            border-radius: 25px;
+        }
+        /* Topics */
+        
+        .topic-card {
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 6px 20px #0001;
+            height: 100%;
+        }
+        
+        .topic-card i {
+            font-size: 35px;
+            color: var(--primary);
+        }
+        /* Tabs */
+        
+        .nav-tabs .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary) !important;
+            border-bottom: 3px solid var(--primary);
+        }
+        /* FAQ */
+        
+        .faq-section {
+            background: var(--light);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: #eee7ff;
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        /* Reviews */
+        
+        .review-card {
+            padding: 25px;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #eee7ff;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        /* Contact */
+        
+        .contact-section {
+            background: linear-gradient(135deg, #211638, #56318a);
+            color: white;
+        }
+        
+        .contact-box {
+            background: white;
+            color: #29243a;
+            border-radius: 20px;
+            padding: 30px;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 .2rem #7041b822;
+        }
+        /* Offcanvas */
+        
+        .offcanvas-header {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .offcanvas-body a {
+            display: block;
+            color: var(--dark);
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .offcanvas-body a:hover {
+            background: #eee7ff;
+            color: var(--primary);
+        }
+        /* Footer */
+        
+        footer {
+            background: #170f27;
+            color: #ccc;
+            padding: 35px 0;
+        }
+        
+        footer a {
+            color: var(--orange);
+            text-decoration: none;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            background: #392650;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            color: white;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+        }
+        
+        @media(max-width: 768px) {
+            .hero {
+                text-align: center;
+                min-height: 500px;
+            }
+            section {
+                padding: 55px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-mortarboard-fill"></i> Edu<span>Vista</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#books">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#topics">Topics</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+More
+</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#learning">Learning Resources</a></li>
+                            <li><a class="dropdown-item" href="#faq">FAQ</a></li>
+                            <li><a class="dropdown-item" href="#reviews">Reviews</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#contact">Contact</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+                <button class="btn btn-outline-warning ms-lg-3 mt-3 mt-lg-0" data-bs-toggle="offcanvas" data-bs-target="#learningOffcanvas">
+<i class="bi bi-layout-sidebar-inset"></i> Quick Menu
+</button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+
+                    <span class="badge bg-warning text-dark mb-3 p-2">
+Welcome to EduVista
+</span>
+
+                    <h1>Learn Today,<br><span>Lead Tomorrow.</span></h1>
+
+                    <p class="my-4">
+                        Discover knowledge, explore new skills and build a brighter future. Your learning journey starts here!
+                    </p>
+
+                    <a href="#books" class="btn btn-main me-2">
+Explore Books <i class="bi bi-arrow-right"></i>
+</a>
+
+                    <a href="#topics" class="btn btn-outline-light rounded-pill px-4 py-3">
+Explore Courses
+</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING AT A GLANCE -->
+    <section id="learning">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Learning at a Glance</h2>
+                <p class="section-subtitle">Explore different areas of knowledge</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3 col-6">
+                    <div class="feature-card p-4">
+                        <div class="feature-icon"><i class="bi bi-code-slash"></i></div>
+                        <h5>Programming</h5>
+                        <p class="text-muted small">Learn modern coding skills.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="feature-card p-4">
+                        <div class="feature-icon"><i class="bi bi-bar-chart-fill"></i></div>
+                        <h5>Data Science</h5>
+                        <p class="text-muted small">Discover the power of data.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="feature-card p-4">
+                        <div class="feature-icon"><i class="bi bi-palette-fill"></i></div>
+                        <h5>Creative Design</h5>
+                        <p class="text-muted small">Bring creative ideas to life.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="feature-card p-4">
+                        <div class="feature-icon"><i class="bi bi-cpu-fill"></i></div>
+                        <h5>Technology</h5>
+                        <p class="text-muted small">Explore new technologies.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Choose Your Learning Plan</h2>
+                <p class="section-subtitle">Affordable plans for every learner</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="price-card text-center">
+                        <h4>Basic</h4>
+                        <p class="text-muted">Start learning</p>
+                        <div class="price">₹199<small class="fs-6">/month</small></div>
+                        <ul class="mt-3">
+                            <li>3 Learning Courses</li>
+                            <li>Basic Study Materials</li>
+                            <li>Community Access</li>
+                            <li>Monthly Updates</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary rounded-pill px-4">Get Started</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="price-card text-center border border-2 border-primary">
+                        <span class="badge bg-primary mb-2">POPULAR</span>
+                        <h4>Standard</h4>
+                        <p class="text-muted">Learn more</p>
+                        <div class="price">₹399<small class="fs-6">/month</small></div>
+                        <ul class="mt-3">
+                            <li>10 Learning Courses</li>
+                            <li>Premium Study Materials</li>
+                            <li>Practice Projects</li>
+                            <li>Priority Support</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary rounded-pill px-4">Choose Plan</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="price-card text-center">
+                        <h4>Premium</h4>
+                        <p class="text-muted">Learn everything</p>
+                        <div class="price">₹699<small class="fs-6">/month</small></div>
+                        <ul class="mt-3">
+                            <li>Unlimited Courses</li>
+                            <li>All Study Materials</li>
+                            <li>Advanced Projects</li>
+                            <li>Personal Guidance</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary rounded-pill px-4">Go Premium</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED BOOKS -->
+    <section id="books" class="books-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <span class="badge bg-warning text-dark px-3 py-2 mb-3">OUR BOOK COLLECTION</span>
+                <h2 class="section-title display-5">
+                    Discover Your Next <span class="text-primary">Favourite Book</span>
+                </h2>
+                <p class="section-subtitle">
+                    Explore inspiring books and take your learning journey to the next level.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Book 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600" alt="Atomic Habits">
+                        <div class="card-body">
+                            <span class="book-category">Self Growth</span>
+                            <h5 class="fw-bold mt-3">Atomic Habits</h5>
+                            <p class="text-muted small">James Clear</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.8</small></div>
+                            <div class="book-price">₹399</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Atomic Habits" data-author="James Clear" data-description="A practical book about building good habits and breaking bad ones.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600" alt="Deep Work">
+                        <div class="card-body">
+                            <span class="book-category">Productivity</span>
+                            <h5 class="fw-bold mt-3">Deep Work</h5>
+                            <p class="text-muted small">Cal Newport</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.7</small></div>
+                            <div class="book-price">₹349</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Deep Work" data-author="Cal Newport" data-description="Learn how to focus deeply and improve your productivity.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600" alt="The Alchemist">
+                        <div class="card-body">
+                            <span class="book-category">Fiction</span>
+                            <h5 class="fw-bold mt-3">The Alchemist</h5>
+                            <p class="text-muted small">Paulo Coelho</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.6</small></div>
+                            <div class="book-price">₹299</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="The Alchemist" data-author="Paulo Coelho" data-description="An inspiring story about following your dreams and discovering your purpose.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600" alt="Think Like a Monk">
+                        <div class="card-body">
+                            <span class="book-category">Mindset</span>
+                            <h5 class="fw-bold mt-3">Think Like a Monk</h5>
+                            <p class="text-muted small">Jay Shetty</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.7</small></div>
+                            <div class="book-price">₹379</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Think Like a Monk" data-author="Jay Shetty" data-description="Discover practical lessons for developing a calmer and more focused mindset.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 5 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600" alt="Rich Dad Poor Dad">
+                        <div class="card-body">
+                            <span class="book-category">Finance</span>
+                            <h5 class="fw-bold mt-3">Rich Dad Poor Dad</h5>
+                            <p class="text-muted small">Robert Kiyosaki</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.6</small></div>
+                            <div class="book-price">₹329</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Rich Dad Poor Dad" data-author="Robert Kiyosaki" data-description="A personal finance book about money, assets and financial education.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 6 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?w=600" alt="The Psychology of Money">
+                        <div class="card-body">
+                            <span class="book-category">Finance</span>
+                            <h5 class="fw-bold mt-3">The Psychology of Money</h5>
+                            <p class="text-muted small">Morgan Housel</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.8</small></div>
+                            <div class="book-price">₹399</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="The Psychology of Money" data-author="Morgan Housel" data-description="Understand how people think about money, saving and investing.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 7 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1510172951991-856a654063f9?w=600" alt="Ikigai">
+                        <div class="card-body">
+                            <span class="book-category">Lifestyle</span>
+                            <h5 class="fw-bold mt-3">Ikigai</h5>
+                            <p class="text-muted small">Héctor García & Francesc Miralles</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.5</small></div>
+                            <div class="book-price">₹299</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Ikigai" data-author="Héctor García and Francesc Miralles" data-description="Explore the Japanese idea of finding purpose and meaning in everyday life.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 8 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card book-card">
+                        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600" alt="Clean Code">
+                        <div class="card-body">
+                            <span class="book-category">Programming</span>
+                            <h5 class="fw-bold mt-3">Clean Code</h5>
+                            <p class="text-muted small">Robert C. Martin</p>
+                            <div class="book-rating mb-2">★★★★★ <small class="text-muted">4.7</small></div>
+                            <div class="book-price">₹499</div>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Clean Code" data-author="Robert C. Martin" data-description="Learn principles and practices for writing readable and maintainable code.">
+Explore Book
+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section id="topics">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Explore Learning Categories</h2>
+                <p class="section-subtitle">Find a subject that inspires you</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3 col-6">
+                    <div class="topic-card text-center">
+                        <i class="bi bi-laptop"></i>
+                        <h6 class="mt-3 fw-bold">Computer Science</h6>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="topic-card text-center">
+                        <i class="bi bi-cash-coin"></i>
+                        <h6 class="mt-3 fw-bold">Business & Finance</h6>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="topic-card text-center">
+                        <i class="bi bi-lightbulb"></i>
+                        <h6 class="mt-3 fw-bold">Personal Development</h6>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="topic-card text-center">
+                        <i class="bi bi-brush"></i>
+                        <h6 class="mt-3 fw-bold">Art & Creativity</h6>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOTSTRAP TABS -->
+    <section class="bg-light" id="resources">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Learning Resources</h2>
+                <p class="section-subtitle">Explore our learning materials</p>
+            </div>
+
+            <ul class="nav nav-tabs justify-content-center mb-4" role="tablist">
+
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#courses" type="button">
+Courses
+</button>
+                </li>
+
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#recommended" type="button">
+Books
+</button>
+                </li>
+
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#skills" type="button">
+Skills
+</button>
+                </li>
+
+            </ul>
+
+            <div class="tab-content p-4 bg-white rounded-4 shadow-sm">
+
+                <div class="tab-pane fade show active" id="courses">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="topic-card">
+                                <h5>Web Development</h5>
+                                <p class="text-muted">HTML, CSS, Bootstrap and JavaScript.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="topic-card">
+                                <h5>Database Management</h5>
+                                <p class="text-muted">Learn SQL and MongoDB basics.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="topic-card">
+                                <h5>Data Science</h5>
+                                <p class="text-muted">Explore data analysis and visualization.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="recommended">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <h5>Atomic Habits</h5>
+                            <p class="text-muted">Build better habits.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Deep Work</h5>
+                            <p class="text-muted">Improve your focus.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Clean Code</h5>
+                            <p class="text-muted">Write better programs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="skills">
+                    <h6>Programming</h6>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-primary" style="width:85%">85%</div>
+                    </div>
+                    <h6>Communication</h6>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width:75%">75%</div>
+                    </div>
+                    <h6>Problem Solving</h6>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" style="width:90%">90%</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIST GROUP -->
+    <section>
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Popular Learning Categories</h2>
+                <p class="section-subtitle">Choose what you want to learn</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+
+                    <ul class="list-group shadow-sm">
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <i class="bi bi-laptop text-primary me-2"></i> Computer Science
+                            <span class="badge bg-primary rounded-pill">12</span>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <i class="bi bi-graph-up text-success me-2"></i> Business & Finance
+                            <span class="badge bg-success rounded-pill">8</span>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <i class="bi bi-lightbulb text-warning me-2"></i> Personal Development
+                            <span class="badge bg-warning text-dark rounded-pill">10</span>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <i class="bi bi-palette text-danger me-2"></i> Art & Creativity
+                            <span class="badge bg-danger rounded-pill">6</span>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <i class="bi bi-cpu text-info me-2"></i> Science & Technology
+                            <span class="badge bg-info text-dark rounded-pill">9</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="accordion" id="eduVistaAccordion">
+
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+What is EduVista?
+</button>
+                            </h2>
+                            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#eduVistaAccordion">
+                                <div class="accordion-body">
+                                    EduVista is a learning platform that helps learners explore books, educational resources and different subjects.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+How can I explore the books?
+</button>
+                            </h2>
+                            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#eduVistaAccordion">
+                                <div class="accordion-body">
+                                    Visit the Featured Books section and select Explore Book to view more information.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+Does EduVista offer learning plans?
+</button>
+                            </h2>
+                            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#eduVistaAccordion">
+                                <div class="accordion-body">
+                                    Yes. EduVista displays Basic, Standard and Premium sample learning plans.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">What Our Learners Say</h2>
+                <p class="section-subtitle">Experiences from our learning community</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="book-rating mb-3">★★★★★</div>
+                        <p>"EduVista makes exploring new topics simple and enjoyable. I love the book collection!"</p>
+                        <div class="d-flex align-items-center gap-3 mt-4">
+                            <div class="review-avatar">S</div>
+                            <div>
+                                <h6 class="mb-0">Sneha Patil</h6><small class="text-muted">Student</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="book-rating mb-3">★★★★★</div>
+                        <p>"The learning resources are easy to explore. The website design is also very attractive."</p>
+                        <div class="d-flex align-items-center gap-3 mt-4">
+                            <div class="review-avatar">R</div>
+                            <div>
+                                <h6 class="mb-0">Rohit Desai</h6><small class="text-muted">Learner</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="book-rating mb-3">★★★★★</div>
+                        <p>"I enjoy discovering books and learning about different subjects through EduVista."</p>
+                        <div class="d-flex align-items-center gap-3 mt-4">
+                            <div class="review-avatar">P</div>
+                            <div>
+                                <h6 class="mb-0">Priya More</h6><small class="text-muted">Student</small></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Let's Connect!</h2>
+                <p class="text-light">Have a question? Send us a message.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+
+                    <div class="contact-box">
+
+                        <form id="contactForm">
+
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <select class="form-select form-control" required>
+<option value="">Select a subject</option>
+<option>Course Information</option>
+<option>Book Information</option>
+<option>General Enquiry</option>
+</select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Your Message</label>
+                                <textarea class="form-control" rows="4" placeholder="Write your message..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3">
+<i class="bi bi-send-fill"></i> Send Message
+</button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK MODAL -->
+    <div class="modal fade" id="bookModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+
+                <div class="modal-header text-white" style="background:#211638">
+                    <h5 class="modal-title">Book Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <h4 id="modalBookTitle" class="fw-bold"></h4>
+                    <p class="text-primary" id="modalBookAuthor"></p>
+                    <p id="modalBookDescription"></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFCANVAS -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="learningOffcanvas">
+
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <i class="bi bi-mortarboard-fill"></i> Quick Menu
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+
+            <p class="text-muted">Explore EduVista quickly</p>
+
+            <a href="#home" data-bs-dismiss="offcanvas"><i class="bi bi-house me-2"></i> Home</a>
+            <a href="#pricing" data-bs-dismiss="offcanvas"><i class="bi bi-tags me-2"></i> Pricing Plans</a>
+            <a href="#books" data-bs-dismiss="offcanvas"><i class="bi bi-book me-2"></i> Featured Books</a>
+            <a href="#topics" data-bs-dismiss="offcanvas"><i class="bi bi-grid me-2"></i> Topics</a>
+            <a href="#resources" data-bs-dismiss="offcanvas"><i class="bi bi-journal-text me-2"></i> Learning Resources</a>
+            <a href="#faq" data-bs-dismiss="offcanvas"><i class="bi bi-question-circle me-2"></i> FAQ</a>
+            <a href="#reviews" data-bs-dismiss="offcanvas"><i class="bi bi-star me-2"></i> Reviews</a>
+            <a href="#contact" data-bs-dismiss="offcanvas"><i class="bi bi-envelope me-2"></i> Contact</a>
+
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong class="me-auto">EduVista</strong>
+                <small>Just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Your message has been submitted in this demo!
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6 text-center text-md-start">
+                    <h4 class="text-white fw-bold">
+                        <i class="bi bi-mortarboard-fill text-warning"></i> EduVista
+                    </h4>
+                    <p class="mb-0">Learn Explore Grow.</p>
+                    <p class="small mt-2">© 2026 EduVista. All Rights Reserved.</p>
+                </div>
+
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+
+                    <p class="small mt-3">
+                        Made with <i class="bi bi-heart-fill text-danger"></i> for learners
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // BOOK MODAL
+        const bookModal = document.getElementById('bookModal');
+
+        bookModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+
+            document.getElementById('modalBookTitle').textContent =
+                button.getAttribute('data-title');
+
+            document.getElementById('modalBookAuthor').textContent =
+                button.getAttribute('data-author');
+
+            document.getElementById('modalBookDescription').textContent =
+                button.getAttribute('data-description');
+        });
+
+        // CONTACT FORM DEMO
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (contactForm.checkValidity()) {
+                const toastElement = document.getElementById('successToast');
+                const toast = new bootstrap.Toast(toastElement);
+                toast.show();
+
+                contactForm.reset();
+            } else {
+                contactForm.reportValidity();
+            }
+        });
+
+        // TOOLTIP INITIALIZATION
+        const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+
+        tooltipElements.forEach(function(element) {
+            new bootstrap.Tooltip(element);
+        });
+    </script>
+
+</body>
+
+</html>
